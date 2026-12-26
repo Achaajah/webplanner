@@ -51,7 +51,7 @@ export default async function Dashboard() {
     </section>
   );
 
-  const name = user?.user_metadata.full_name?.split(" ")[0] ?? "kamu";
+  const name = (user?.user_metadata.display_name ?? user?.user_metadata.full_name)?.split(" ")[0] ?? "kamu";
 
   return (
     <>

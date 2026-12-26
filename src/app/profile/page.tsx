@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { prefs, when } from "@/lib/time";
+import EditName from "./EditName";
 
 const card = "rounded-3xl border border-bd bg-sf p-5";
 
@@ -18,7 +19,7 @@ export default async function Profile() {
   const next = open.filter((a) => new Date(a.start_at) > now).slice(0, 3);
   const active = all.filter((a) => !a.cancelled_at).length;
   const percent = active ? Math.round((done.length / active) * 100) : 0;
-  const name: string = user!.user_metadata.full_name ?? "-";
+  const name: string = user!.user_metadata.display_name ?? user!.user_metadata.full_name ?? "-";
   const photo: string | undefined = user!.user_metadata.avatar_url;
   const stats: [string, number][] = [["Total aktivitas", all.length], ["Selesai", done.length], ["Belum selesai", open.length], ["Terlewat", late.length]];
 
@@ -56,6 +57,7 @@ export default async function Profile() {
           <p className="break-all">{user!.email}</p>
           <p className="text-sm">Masuk dengan Google · Bergabung {new Date(user!.created_at).toLocaleDateString("id-ID", { dateStyle: "long", timeZone })}</p>
         </div>
+        <EditName current={name} />
       </section>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map(([label, n]) => (

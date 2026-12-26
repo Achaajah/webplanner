@@ -33,3 +33,12 @@ body { background: var(--bg); color: var(--tx); font-family: var(--font-body), s
 @keyframes drift { to { transform: translateX(24px); } }
 @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
 @media (prefers-reduced-motion: reduce) { .float, .twinkle, .drift, .slide { animation: none; } }
+
+/* animasi hover tombol dan link */
+button, a { cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, filter .18s ease, background-color .18s ease; }
+button:disabled { cursor: not-allowed; }
+@media (hover: hover) {
+  button:not(:disabled):hover, a:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 8px 18px rgb(73 60 101 / .22); }
+}
+button:not(:disabled):active, a:active { transform: scale(.96); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { button, a { transition: none; } button:hover, a:hover { transform: none !important; } }

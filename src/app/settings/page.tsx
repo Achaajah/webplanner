@@ -9,7 +9,7 @@ export default async function Settings() {
   return (
     <>
       <h1 className="font-display text-3xl font-bold">Pengaturan</h1>
-      <SettingsForm id={user!.id} name={user!.user_metadata.full_name ?? "-"} email={user!.email ?? "-"}
+      <SettingsForm id={user!.id} name={user!.user_metadata.display_name ?? user!.user_metadata.full_name ?? "-"} email={user!.email ?? "-"}
         initial={{ timezone: p.timeZone, time_format: p.hour12 ? "12" : "24", week_start: p.monday ? "monday" : "sunday" }} />
     </>
   );

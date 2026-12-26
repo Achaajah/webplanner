@@ -22,7 +22,7 @@ export default async function AppShell({ children }: { children: React.ReactNode
       <div className="relative flex min-w-0 flex-1 flex-col">
         <header className="relative z-10 flex items-center justify-end gap-4 border-b border-bd bg-sf px-4 py-4 md:px-8">
           <ThemeToggle />
-          <ProfileMenu name={user.user_metadata.full_name ?? user.email ?? "User"} email={user.email ?? ""} photo={user.user_metadata.avatar_url} />
+          <ProfileMenu name={user.user_metadata.display_name ?? user.user_metadata.full_name ?? user.email ?? "User"} email={user.email ?? ""} photo={user.user_metadata.avatar_url} />
         </header>
         <div className="relative flex-1">
           <Ornaments />
