@@ -128,6 +128,9 @@ export default async function Profile() {
           <Link href="/settings" className="mt-4 inline-block rounded-lg border border-bd px-4 py-2 font-semibold">Pengaturan akun</Link>
         </section>
       </div>
+      <Link href="/privacy" className="flex justify-between rounded-3xl border border-bd bg-sf p-5 font-semibold">
+        <span>Kebijakan Privasi</span><span aria-hidden>›</span>
+      </Link>
     </>
   );
 }

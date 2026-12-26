@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import Logo from "@/components/Logo";
 import { createClient } from "@/lib/supabase/client";
 
@@ -39,6 +40,7 @@ export default function LoginPage() {
           <p className="text-tx2">Masuk dengan akun Google, tanpa password baru.</p>
           <button onClick={login} className="h-13 cursor-pointer rounded-xl bg-primary py-3 font-semibold text-white">Masuk dengan Google</button>
           <p className="text-xs text-tx2">Akun dibuat otomatis saat pertama kali masuk.</p>
+          <p className="text-xs text-tx2">Dengan masuk, kamu menyetujui <Link href="/privacy" className="font-semibold underline">Kebijakan Privasi</Link>.</p>
         </div>
       </main>
     </div>
