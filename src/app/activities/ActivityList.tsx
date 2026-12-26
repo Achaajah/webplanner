@@ -23,6 +23,7 @@ export default function ActivityList({ items }: { items: Item[] }) {
     setError("");
     router.refresh();
   };
+  const current = items.find((i) => i.id === detail);
   const shown = items.filter((i) => tab === "Semua" || i.status === tab);
 
   return (
@@ -46,20 +47,37 @@ export default function ActivityList({ items }: { items: Item[] }) {
                   <p className="font-semibold">{i.title}</p>
                   <p className="text-sm text-tx2">{i.time} · {i.category} · {i.priority}</p>
                   <p className={`text-xs font-semibold ${tone[i.status] ?? "text-tx2"}`}>{i.status === "Selesai" ? "✓ " : ""}{i.status}</p>
-                  {detail === i.id && <p className="mt-2 whitespace-pre-wrap text-sm">{i.description || "Tidak ada deskripsi."}</p>}
                 </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                <button className={btn} onClick={() => setDetail(detail === i.id ? "" : i.id)}>Detail</button>
-                <Link className={btn} href={`/activities/${i.id}/edit`}>Edit</Link>
-                {open && <button className={btn} onClick={async () => done(await table().update({ completed_at: new Date().toISOString() }).eq("id", i.id))}>Tandai selesai</button>}
-                {open && <button className={btn} onClick={() => setAsk({ id: i.id, kind: "batal" })}>Batalkan</button>}
-                <button className={btn} onClick={() => setAsk({ id: i.id, kind: "hapus" })}>Hapus</button>
+              <div className="ml-auto flex gap-2">
+                {open && <button className={`${btn} border-transparent bg-primary text-white`} onClick={async () => done(await table().update({ completed_at: new Date().toISOString() }).eq("id", i.id))}>Tandai selesai</button>}
+                <button className={btn} onClick={() => setDetail(i.id)}>Detail</button>
               </div>
             </li>
           );
         })}
       </ul>
+      {current && (
+        <div className="fixed inset-0 z-40 grid place-items-center bg-black/45 p-4" onClick={() => setDetail("")}>
+          <div role="dialog" aria-modal="true" aria-label={current.title} onClick={(e) => e.stopPropagation()}
+            className="flex max-h-[85dvh] w-full max-w-md flex-col gap-3 overflow-y-auto rounded-2xl bg-sf p-6">
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="break-words font-display text-2xl font-bold">{current.title}</h2>
+              <button className={btn} onClick={() => setDetail("")} aria-label="Tutup">✕</button>
+            </div>
+            <p className="text-sm text-tx2">{current.time} · {current.category} · {current.priority}</p>
+            <p className={`text-sm font-semibold ${tone[current.status] ?? "text-tx2"}`}>{current.status}</p>
+            <p className="whitespace-pre-wrap break-words">{current.description || "Tidak ada deskripsi."}</p>
+            <div className="mt-3 flex flex-wrap justify-end gap-2 border-t border-bd pt-4">
+              <Link className={btn} href={`/activities/${current.id}/edit`}>Edit</Link>
+              {current.status !== "Selesai" && current.status !== "Dibatalkan" && (
+                <button className={btn} onClick={() => { setDetail(""); setAsk({ id: current.id, kind: "batal" }); }}>Batalkan</button>
+              )}
+              <button className={`${btn} text-[#dc4444]`} onClick={() => { setDetail(""); setAsk({ id: current.id, kind: "hapus" }); }}>Hapus</button>
+            </div>
+          </div>
+        </div>
+      )}
       {ask && (
         <Confirm danger onClose={() => setAsk(null)}
           title={ask.kind === "hapus" ? "Hapus aktivitas?" : "Batalkan aktivitas?"}
