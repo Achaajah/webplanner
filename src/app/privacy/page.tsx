@@ -1,5 +1,5 @@
 // Ganti dengan email yang mau dihubungi pengguna
-const CONTACT = "GANTI_EMAIL_KAMU@gmail.com";
+const CONTACT = "ayou8879@gmail.com";
 
 const parts: [string, string][] = [
   ["Data yang dikumpulkan", "Saat masuk dengan Google, Life Planner menerima nama, alamat email, dan foto profil akunmu. Aplikasi juga menyimpan aktivitas, kategori, dan preferensi yang kamu buat."],
