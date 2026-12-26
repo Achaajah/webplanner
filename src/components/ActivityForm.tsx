@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { isRude, rudeMessage } from "@/lib/profanity";
 import { createClient } from "@/lib/supabase/client";
 import { offsets } from "@/lib/time";
 
@@ -37,6 +38,7 @@ export default function ActivityForm({ categories, timezone, initial = {} }: {
     if (allDay) end.setTime(end.getTime() + 24 * 60 * 60 * 1000);
 
     if (!get("title")) return setError("Judul wajib diisi.");
+    if (isRude(`${get("title")} ${get("description")}`)) return setError(rudeMessage);
     if (!(end > start)) return setError("Waktu selesai harus setelah waktu mulai.");
 
     setError("");

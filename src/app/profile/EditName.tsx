@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { isRude, rudeMessage } from "@/lib/profanity";
 import { createClient } from "@/lib/supabase/client";
 
 export default function EditName({ current }: { current: string }) {
@@ -13,6 +14,7 @@ export default function EditName({ current }: { current: string }) {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim()) return setError("Nama tidak boleh kosong.");
+    if (isRude(name)) return setError(rudeMessage);
     setSaving(true);
     // display_name tidak ditimpa Google saat login lagi
     const { error } = await createClient().auth.updateUser({ data: { display_name: name.trim() } });

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Confirm from "@/components/Confirm";
+import { isRude, rudeMessage } from "@/lib/profanity";
 import { createClient } from "@/lib/supabase/client";
 
 type Cat = { id: string; name: string; color: string };
@@ -21,7 +22,7 @@ export default function Categories() {
   const clash = list.find((c) => c.id !== form?.id && c.color === form?.color);
 
   async function save() {
-    if (!form || !form.name.trim() || clash) return;
+    if (!form || !form.name.trim() || clash || isRude(form.name)) return;
     const row = { name: form.name.trim(), color: form.color.toLowerCase() };
     const { error } = form.id ? await table().update(row).eq("id", form.id) : await table().insert(row);
     if (error) return setError(error.message);
@@ -56,6 +57,7 @@ export default function Categories() {
             <label className="font-semibold">Warna
               <input type="color" value={form.color} onChange={(e) => setForm({ ...form, color: e.target.value })} className="h-14 w-full cursor-pointer" />
             </label>
+            {isRude(form.name) && <p role="alert" className="text-[#dc4444]">{rudeMessage}</p>}
             {clash && <p role="alert" className="text-[#dc4444]">Warna ini sudah dipakai {clash.name}.</p>}
             <div className="flex justify-end gap-3">
               <button className={btn} onClick={() => setForm(null)}>Batal</button>
