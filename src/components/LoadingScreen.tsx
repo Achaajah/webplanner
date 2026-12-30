@@ -5,7 +5,7 @@ import Logo from "./Logo";
 
 const names: Record<string, string> = {
   dashboard: "Dashboard", calendar: "Calendar", activities: "Activities",
-  categories: "Categories", settings: "Settings", profile: "Profil",
+  categories: "Categories", notes: "Notes", settings: "Settings", profile: "Profil",
 };
 
 export default function LoadingScreen() {

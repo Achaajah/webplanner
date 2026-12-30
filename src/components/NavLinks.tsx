@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const links = ["Dashboard", "Calendar", "Activities", "Categories", "Settings"].map((n) => [n, `/${n.toLowerCase()}`]);
+const links = ["Dashboard", "Calendar", "Activities", "Categories", "Notes", "Settings"].map((n) => [n, `/${n.toLowerCase()}`]);
 
 export default function NavLinks() {
   const path = usePathname();
